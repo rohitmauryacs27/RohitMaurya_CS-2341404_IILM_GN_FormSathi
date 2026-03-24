@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check Eligibility | Scheme Finder</title>
+    <meta name="description"
+        content="Check your eligibility for government schemes. Enter your details and find matching central and state schemes instantly." />
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/eligibility.css" />
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <img src="/logo/Formsathi_logo.png" alt="FormSathi Logo" class="logo-icon" />
+                <div class="logo-text">
+                    FormSathi
+                    <small>Government Scheme Portal</small>
+                </div>
+            </a>
+            <ul class="nav">
+                <li><a href="/">Home</a></li>
+                <li><a href="/eligibility" class="active">Check Eligibility</a></li>
+                <li><a href="/international-opportunities">International</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-badge">Eligibility Checker</div>
+        <h1>Check Your Eligibility</h1>
+        <p>Answer a few questions and we will match you with eligible central and state government schemes instantly.</p>
+    </section>
+
+    <div class="quick-actions">
+        <div class="qa-grid">
+            <div class="qa-card">
+                <div class="qa-icon">Check</div>
+                <h3>Check Eligibility</h3>
+            </div>
+            <div class="qa-card">
+                <div class="qa-icon">List</div>
+                <h3>All Schemes</h3>
+            </div>
+            <div class="qa-card">
+                <div class="qa-icon">Docs</div>
+                <h3>Documents</h3>
+            </div>
+            <div class="qa-card">
+                <div class="qa-icon">Track</div>
+                <h3>Track Status</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="form-card">
+            <div class="form-card-header">
+                <div class="icon">Form</div>
+                <div>
+                    <h2>Eligibility Form</h2>
+                    <p>Fill in your details to find matching schemes</p>
+                </div>
+            </div>
+            <div class="form-body">
+                <p class="prefill-note" id="prefill-status" style="display:none"></p>
+                <form id="eligibility-form">
+                    <div class="field-grid">
+                        <div class="field full">
+                            <label for="full_name">Full Name</label>
+                            <input id="full_name" type="text" placeholder="Your full name" />
+                        </div>
+                        <div class="field">
+                            <label for="age">Age <span class="required">*</span></label>
+                            <input id="age" type="number" placeholder="e.g. 25" min="0" />
+                        </div>
+                        <div class="field">
+                            <label for="gender">Gender <span class="required">*</span></label>
+                            <select id="gender">
+                                <option>Male</option>
+                                <option>Female</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="caste">Caste Category</label>
+                            <select id="caste">
+                                <option>General</option>
+                                <option>OBC</option>
+                                <option>SC</option>
+                                <option>ST</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="income">Annual Family Income <span class="required">*</span></label>
+                            <input id="income" type="number" placeholder="e.g. 500000" min="0" />
+                        </div>
+                        <div class="field full">
+                            <label for="state">State / Union Territory</label>
+                            <select id="state">
+                                <option>Select State</option>
+                                <option>Andhra Pradesh</option>
+                                <option>Arunachal Pradesh</option>
+                                <option>Assam</option>
+                                <option>Bihar</option>
+                                <option>Chhattisgarh</option>
+                                <option>Delhi</option>
+                                <option>Goa</option>
+                                <option>Gujarat</option>
+                                <option>Haryana</option>
+                                <option>Himachal Pradesh</option>
+                                <option>Jharkhand</option>
+                                <option>Karnataka</option>
+                                <option>Kerala</option>
+                                <option>Madhya Pradesh</option>
+                                <option>Maharashtra</option>
+                                <option>Manipur</option>
+                                <option>Meghalaya</option>
+                                <option>Mizoram</option>
+                                <option>Nagaland</option>
+                                <option>Odisha</option>
+                                <option>Punjab</option>
+                                <option>Rajasthan</option>
+                                <option>Sikkim</option>
+                                <option>Tamil Nadu</option>
+                                <option>Telangana</option>
+                                <option>Tripura</option>
+                                <option>Uttar Pradesh</option>
+                                <option>Uttarakhand</option>
+                                <option>West Bengal</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="toggles-section">
+                        <label>Additional Information</label>
+                        <div class="toggle-grid">
+                            <label class="toggle-item">
+                                <span>Student</span>
+                                <span class="switch-track">
+                                    <input type="checkbox" id="student" />
+                                    <span class="switch-slider"></span>
+                                </span>
+                            </label>
+                            <label class="toggle-item">
+                                <span>Farmer</span>
+                                <span class="switch-track">
+                                    <input type="checkbox" id="farmer" />
+                                    <span class="switch-slider"></span>
+                                </span>
+                            </label>
+                            <label class="toggle-item">
+                                <span>Below Poverty Line</span>
+                                <span class="switch-track">
+                                    <input type="checkbox" id="bpl" />
+                                    <span class="switch-slider"></span>
+                                </span>
+                            </label>
+                            <label class="toggle-item">
+                                <span>Person with Disability</span>
+                                <span class="switch-track">
+                                    <input type="checkbox" id="disabled" />
+                                    <span class="switch-slider"></span>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn-primary" type="submit" id="check-btn">Check Eligibility</button>
+                        <button class="btn-secondary" type="reset">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div class="info-card">
+                <div class="info-card-title">Privacy Notice</div>
+                <div class="info-card-body">
+                    <p>Your personal information is processed securely. Data is used only for matching eligible schemes.</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-card-title">How It Works</div>
+                <div class="info-card-body">
+                    <ul class="info-list">
+                        <li><span class="dot"></span> Fill in your personal details</li>
+                        <li><span class="dot"></span> Click "Check Eligibility"</li>
+                        <li><span class="dot"></span> View matching schemes instantly</li>
+                        <li><span class="dot"></span> Track status as Saved/Filled/Applied</li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <div id="results"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>Copyright 2026 Scheme Finder. Built for Indian citizens.</span>
+                <a href="#">Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/eligibility.js"></script>
+</body>
+
+</html>

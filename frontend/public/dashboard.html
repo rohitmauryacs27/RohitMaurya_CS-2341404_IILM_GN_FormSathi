@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard | FormSathi</title>
+    <meta name="description"
+        content="Your personalized dashboard with profile data, document wallet, and scholarship application status." />
+    <link rel="stylesheet" href="/css/common.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="/" class="logo">
+                <img src="/logo/Formsathi_logo.png" alt="FormSathi Logo" class="logo-icon" />
+                <div class="logo-text">
+                    FormSathi
+                    <small>Government Scheme Portal</small>
+                </div>
+            </a>
+            <ul class="nav">
+                <li><a href="/">Home</a></li>
+                <li><a href="/eligibility">Check Eligibility</a></li>
+                <li><a href="/international-opportunities">International</a></li>
+                <li><a href="/dashboard" class="active">Dashboard</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="dash-hero">
+        <div class="container">
+            <div class="dash-hero-left">
+                <h1 id="welcome-name">Welcome back!</h1>
+                <p>Manage your profile, documents, and scholarship application progress.</p>
+            </div>
+            <div class="dash-hero-actions">
+                <button class="btn-wallet" id="wallet-btn">Open Document Wallet</button>
+                <span class="alert-badge" id="alert-badge" style="display:none">Alerts: <span id="alert-count">0</span></span>
+                <button class="btn-logout" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </section>
+
+    <div class="dash-loading" id="dash-loading">
+        <div class="spinner"></div>
+        <p>Loading your dashboard...</p>
+    </div>
+
+    <div class="dash-grid" id="dash-content" style="display:none">
+
+        <div class="dash-card">
+            <div class="dash-card-header">
+                <h2>Profile Summary</h2>
+            </div>
+            <div class="dash-card-body">
+                <div class="profile-grid" id="profile-grid"></div>
+            </div>
+        </div>
+
+        <div class="dash-card">
+            <div class="dash-card-header">
+                <h2>Document Alerts</h2>
+                <span class="count" id="expiry-count">0</span>
+            </div>
+            <div class="dash-card-body">
+                <div class="doc-list" id="expiry-list"></div>
+            </div>
+        </div>
+
+        <div class="dash-card dash-card-full">
+            <div class="dash-card-header">
+                <h2>Application Status</h2>
+                <span class="count" id="app-count">0</span>
+            </div>
+            <div class="dash-card-body">
+                <div class="app-summary" id="app-summary"></div>
+                <div id="app-container"></div>
+            </div>
+        </div>
+
+        <div class="dash-card dash-card-full" id="wallet-section">
+            <div class="dash-card-header">
+                <h2>Document Wallet</h2>
+                <span class="count" id="doc-count">0</span>
+            </div>
+            <div class="dash-card-body">
+                <p class="wallet-note">Upload your document soft-copy links. Documents are removed automatically after the deadline date.</p>
+                <div class="doc-list" id="doc-list"></div>
+                <form class="add-doc-form" id="add-doc-form" novalidate>
+                    <input type="text" id="doc-name" placeholder="Document name" required />
+                    <input type="text" id="doc-type" placeholder="Document type (any)" list="doc-type-list" required />
+                    <datalist id="doc-type-list">
+                        <option value="Aadhaar Card"></option>
+                        <option value="PAN Card"></option>
+                        <option value="Income Certificate"></option>
+                        <option value="Caste Certificate"></option>
+                        <option value="Domicile Certificate"></option>
+                        <option value="Passport"></option>
+                        <option value="Marksheet"></option>
+                    </datalist>
+                    <input type="text" id="doc-file-url" placeholder="Soft-copy URL (optional: Drive, PDF, etc.)" />
+                    <input type="file" id="doc-file" accept=".pdf,.png,.jpg,.jpeg,.webp,.doc,.docx" />
+                    <input type="date" id="doc-expiry" required />
+                    <button type="submit">Save to Wallet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>Copyright 2026 FormSathi. Built for Indian citizens.</span>
+                <a href="#">Back to Top</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/dashboard/session.js"></script>
+    <script src="/js/dashboard/renderers.js"></script>
+    <script src="/js/dashboard/actions.js"></script>
+    <script src="/js/dashboard/init.js"></script>
+</body>
+
+</html>
